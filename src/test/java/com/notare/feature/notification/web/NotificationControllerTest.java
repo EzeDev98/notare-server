@@ -88,7 +88,7 @@ class NotificationControllerTest {
     private NotificationResponse sampleNotification(Long id, LocalDateTime readAt) {
         return new NotificationResponse(
                 id, NotificationType.TRANSCRIPTION_COMPLETED, 2L, NotificationTargetType.NOTE, 10L,
-                "Project Plan", null, null, readAt, LocalDateTime.now());
+                "Project Plan", readAt, LocalDateTime.now());
     }
 
     private PagedResponse<NotificationResponse> emptyPage() {

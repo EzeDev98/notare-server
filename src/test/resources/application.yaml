@@ -1,0 +1,18 @@
+# Test settings: the schema is built from the entities on H2, and the values the application needs to start are test-only.
+spring:
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+JWT_SECRET: bm90YXJlLXRlc3Qtb25seS1zaWduaW5nLWtleS0wMTIzNDU2Nzg5YWJjZGVm
+TRANSCRIPTION_ENGINE: stub
+
+base-url: http://localhost:2001
+
+internal-auth:
+  base-url: http://localhost:5151/api/v1
+  client-id: notare
+  client-secret: test-client-secret
+  issuer-uri: http://localhost:5151

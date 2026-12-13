@@ -101,13 +101,13 @@ class WebSecurityFilterChainTest {
     @Test
     void protectedEndpoint_withValidToken_authenticatesAndReachesController() throws Exception {
         stubValidToken("valid-token", 42L);
-        when(noteService.listNotes(eq(42L), eq(false), any()))
+        when(noteService.listNotes(eq(42L), any()))
                 .thenReturn(new PagedResponse<NoteSummaryResponse>(List.of(), 0, 20, 0, 0, false, false));
 
         mockMvc.perform(get(NOTES_URL).header("Authorization", "Bearer valid-token"))
                 .andExpect(status().isOk());
 
-        verify(noteService).listNotes(eq(42L), eq(false), any());
+        verify(noteService).listNotes(eq(42L), any());
     }
 
     @Test

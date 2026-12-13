@@ -181,7 +181,6 @@ class SyncOperationApplierTest {
                 .thenReturn(Optional.empty());
         SyncOperationRequest req = request(SyncOperationType.DELETE);
         req.setNoteId(NOTE_ID);
-        when(noteService.findAnyNote(OWNER_ID, NOTE_ID)).thenReturn(Optional.empty());
 
         SyncOperationResult result = applier.apply(OWNER_ID, req);
 
