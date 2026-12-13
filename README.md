@@ -336,7 +336,6 @@ All jobs are guarded by ShedLock, so only one server instance runs each job.
 | `SyncRetentionJob` | Daily, 03:15 | Deletes expired sync records and tombstones |
 | `TrashPurgeJob` | Daily, 03:30 | Deletes notes for good once their purge time has passed |
 | `OrphanFileSweepJob` | Daily, 03:30 | Deletes stored files no clip points at |
-| `KeepAliveJob` | Every 3 minutes | Pings the server so the host does not put it to sleep |
 
 ---
 
@@ -417,7 +416,6 @@ Production settings come from environment variables. The main ones:
 | `RATE_LIMIT_SYNC_PER_MINUTE` | Sync requests allowed per user per minute |
 | `MAINTENANCE_MODE` | `true` to turn requests away during a cutover |
 | `ADMIN_WIPE_SECRET` | Secret for the operator wipe endpoint |
-| `BASE_URL` | This server's public URL, used by the keep-alive ping |
 
 Never commit secrets. `application-dev.properties` is git-ignored.
 
@@ -447,7 +445,7 @@ The server ships as a Docker image (multi-stage: JDK build, JRE runtime) and run
 - Flyway applies migrations on start-up.
 - Run LanguageTool as its own service and point `LANGUAGETOOL_URL` at it, if AI tidy is on.
 - Add the client's origin to the CORS allow-list.
-- The health check can use `GET /api/v1/keep-alive`, which needs no authentication.
+- The health check can use `GET /api/v1/keep-alive`, which needs no authentication. `GET /api/v1/ready` reports whether the database, Redis and internal-auth-server answer.
 
 ---
 

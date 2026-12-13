@@ -40,7 +40,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
         registry.addInterceptor(clientVersionInterceptor)
                 .addPathPatterns("/" + appTitle + "/**")
                 .excludePathPatterns("/" + appTitle + "/internal/**", "/" + appTitle + "/admin/**",
-                        "/" + appTitle + "/keep-alive");
+                        "/" + appTitle + "/keep-alive", "/" + appTitle + "/ready");
         registry.addInterceptor(new RateLimitInterceptor(rateLimiter, "sync", rateLimitProperties::getSyncPerMinute))
                 .addPathPatterns("/" + appTitle + "/sync");
     }

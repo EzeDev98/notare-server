@@ -44,7 +44,7 @@ public class WebSecurityConfig {
                         .requestMatchers("/public/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/internal/user-events").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/admin/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/keep-alive").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/keep-alive", "/api/v1/ready").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/actuator/health").permitAll()
                         .requestMatchers(

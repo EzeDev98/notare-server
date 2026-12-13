@@ -22,7 +22,8 @@ public class MaintenanceModeFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getRequestURI();
-        return !enabled || path.contains("/admin/") || path.contains("/actuator");
+        return !enabled || path.contains("/admin/") || path.contains("/actuator")
+                || path.endsWith("/keep-alive") || path.endsWith("/ready");
     }
 
     @Override
